@@ -6,7 +6,20 @@ English | [简体中文](./README.md)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-%2Fcompare-C00000.svg)](./SKILL.md)
 
-A **dual-baseline PowerPoint (`.pptx`) visual + word-level diff engine** packaged as both a ready-to-use **AI Agent Skill (`/compare`)** and a **standalone Python CLI**. It outputs a single self-contained offline HTML file with side-by-side slide images, exact numbered red-box overlays, red-delete / green-add character diffs, and 1-click baseline switching.
+A **dual-baseline PowerPoint (`.pptx`) visual + word-level diff engine** built for **verifying AI-edited decks**, packaged as both an **AI Agent Skill (`/compare`)** and a **standalone Python CLI**. It exports a single self-contained offline HTML report with side-by-side slide images, exact numbered red-box overlays, red-delete / green-add character diffs, and 1-click baseline switching.
+
+---
+
+## Why This Exists (The Pain Points It Solves)
+
+Using AI agents (Antigravity, Claude Code, Codex, etc.) to revise PowerPoint decks is fast — until you have to actually **trust and ship** the result:
+
+1. **You don't know what the AI actually touched**: On a 30–50 slide deck, the agent says *"Done, updated those three sections"* — yet you have no quick way to verify whether it quietly altered other slides. Flipping back and forth between two PowerPoint windows takes longer than editing by hand.
+2. **Silent wording drift & accidental style drift**: AI loves to "helpfully polish" exact dates, numbers, or phrasing you never asked to change — or silently alter font colors, bold emphasis, and layouts when rebuilding slides. Plain text diffs miss visual/color drift; visual screenshots miss subtle two-word rewrites.
+3. **Multi-round revisions need two lenses at once**: By V3 or V4, you need to check **what changed since the previous round** (and whether any slide was accidentally deleted) *and* inspect the **cumulative delta from the initial draft** — without regenerating separate reports.
+4. **Sharing diffs with teammates or reviewers is painful**: Sending two `.pptx` files and asking reviewers to spot differences doesn't work, while dumping review comments directly onto slides wrecks the layout.
+
+**`/compare` closes the last mile between AI-edited slides and confident delivery:** run `/compare` right after an edit to get **one self-contained offline HTML file**. Open it in any browser, toggle between **vs Previous Round** and **vs Initial Version** in one click, scan numbered red boxes (`变动1 / 变动2`) synced with word-level red-delete / green-add diffs — plus automatic **Style / Image Only** pixel alerts and **Deleted Slide** cards. Review a 45-slide revision in 2 minutes flat.
 
 ---
 
