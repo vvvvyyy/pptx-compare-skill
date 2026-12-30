@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Generated demo / comparison artifacts
+demo/
+*.html
+*.pptx
+!examples/*.pptx
+
+# Cache & temp
+.cache/
+*.json
+!examples/*.json
+.DS_Store
+Thumbs.db
