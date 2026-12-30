@@ -429,10 +429,10 @@ def align_decks_dp(
             if ob and nb and ob == nb:
                 sim[i, j] = 1.0 + 0.12 * vis + pos_bonus
                 continue
-            if len(ob) >= 15 and len(nb) >= 15:
+            if len(ob) >= 20 and len(nb) >= 20:
                 t_ratio = difflib.SequenceMatcher(None, ob[:1400], nb[:1400], autojunk=False).ratio()
                 hdr_ratio = difflib.SequenceMatcher(None, ot[:60], nt[:60], autojunk=False).ratio() if (ot and nt) else t_ratio
-                score = 0.56 * t_ratio + 0.24 * hdr_ratio + 0.20 * vis + pos_bonus
+                score = 0.72 * t_ratio + 0.24 * hdr_ratio + 0.04 * vis + pos_bonus
             elif ob or nb:
                 t_ratio = difflib.SequenceMatcher(None, ob[:400], nb[:400], autojunk=False).ratio() if (ob and nb) else 0.0
                 score = 0.45 * t_ratio + 0.55 * vis + pos_bonus
@@ -442,7 +442,7 @@ def align_decks_dp(
 
     # Needleman-Wunsch order-preserving DP:
     # Pairing (i, j) gives reward = sim[i, j] - MIN_MATCH (only positive when sim >= MIN_MATCH)
-    MIN_MATCH = 0.44
+    MIN_MATCH = 0.46
     dp = np.zeros((m + 1, n + 1), dtype=np.float32)
     bt = np.zeros((m + 1, n + 1), dtype=np.int8)  # 1=diag(match), 2=up(del old), 3=left(add new)
 

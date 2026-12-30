@@ -24,6 +24,28 @@
 
 ---
 
+## 效果预览（完全脱敏虚构演示样例）
+
+> 以下截图均由本仓库自带的 `scripts/make_demo_decks.py`（虚构 Q3 产品路线图 V1 / V2 / V3）直接跑出并由真实浏览器截取。
+
+### 1. 默认视图「对比上一轮」：红框精准框选表格单元格 + 逐字红删绿增联动
+顶部显示「对比上一轮 / 对比初版」一键切换栏与页码跳转条；图上 `变动1 / 变动2 / 变动3` 与下方逐字对比一一对应，悬停或点击即可高亮聚焦：
+
+![对比上一轮：红框定位与红删绿增逐字联动](./docs/preview_diff_boxes.png)
+
+### 2. 一键切换「对比初版」：瞬间拉通核对多轮累计改动
+点击右上角 **`对比初版（初版 V1）`**，左图、红框序号、底部 7 处累计变动瞬间全量同步切换，无需重新生成报告：
+
+![一键切换对比初版：多轮累计改动一览](./docs/preview_base_switch.png)
+
+### 3. 自动捕捉「仅样式/图片变化」与「已删除页」
+- **仅样式/图片变化（紫色标）**：文字一字未改、但配色或底色变化时，像素级感知自动提醒，避免 AI 暗改风格漏检；
+- **已删除页（深红标）**：旧版被删页面自动在原位置保留对照卡片，防止 AI 改稿时误删重要页面。
+
+![仅样式/图片变化像素感知与已删除页卡片](./docs/preview_style_and_deleted.png)
+
+---
+
 ## 核心特性
 
 - **双基线一键切换（三版联动）**
@@ -138,6 +160,10 @@ pptx-compare-skill/
 ├── README_EN.md              # English Documentation
 ├── LICENSE                   # MIT License
 ├── requirements.txt          # Python 依赖
+├── docs/                     # 脱敏 HTML 界面效果展示图
+│   ├── preview_diff_boxes.png
+│   ├── preview_base_switch.png
+│   └── preview_style_and_deleted.png
 └── scripts/
     ├── compare_pptx.py       # 核心单入口对比与离线 HTML 生成引擎
     └── make_demo_decks.py    # 虚构演示 PPTX 生成器（快速试用与回归测试）
